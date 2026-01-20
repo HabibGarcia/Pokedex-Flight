@@ -28,19 +28,20 @@ final class Template_1918946395 extends Latte\Runtime\Template
 </head>
 <body>
 <header>
-    <h1>Mi Blog</h1>
+    <h1>Pokedex</h1>
     <nav>
         <a href="/">Inicio</a> | 
-        <a href="/create">Crear una Publicación</a>
+        <a href="/create">Crear una Publicación</a> |
+        <a href="/create">Dashboard</a>
     </nav>
 </header>
 <main>
 ';
-		$this->renderBlock('content', get_defined_vars()) /* line 15 */;
+		$this->renderBlock('content', get_defined_vars()) /* line 16 */;
 		echo '</main>
 <footer>
     <p>&copy; ';
-		echo LR\Filters::escapeHtmlText(date('Y')) /* line 18 */;
+		echo LR\Filters::escapeHtmlText(date('Y')) /* line 19 */;
 		echo ' Blog Flight</p>
 </footer>
 </body>
@@ -48,7 +49,7 @@ final class Template_1918946395 extends Latte\Runtime\Template
 	}
 
 
-	/** {block content} on line 15 */
+	/** {block content} on line 16 */
 	public function blockContent(array $ʟ_args): void
 	{
 	}

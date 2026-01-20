@@ -36,3 +36,6 @@ Flight::route('POST /create', function () {
 
    Flight::redirect('/');
 });
+Flight::route('GET /dashboard', function () {
+   Flight::view()->render('dashboard.latte', ['title' => 'Crear una Publicación']);
+});
