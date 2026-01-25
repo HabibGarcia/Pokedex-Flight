@@ -1,20 +1,19 @@
 <?php
 require '../vendor/autoload.php';
-
 use Latte\Engine;
 
-Flight::register('view', Engine::class, [], function ($latte) {
-   $latte->setTempDirectory(__DIR__ . '/../cache/');
-   $latte->setLoader(new \Latte\Loaders\FileLoader(__DIR__ . '/../app/views/'));
-});
+// Iniciar sesión para manejar datos de usuario y errores
+session_start();
+
+// Si no hay usuario, creamos uno para la práctica
+if (!isset($_SESSION['usuario'])) {
+    $_SESSION['usuario'] = "Usuario Invitado";
+}
+
+// Configurar Latte y registrarlo en Flight para usarlo en las rutas
+$latte = new Engine;
+$latte->setTempDirectory('../cache');
+Flight::set('view', $latte);
 
 require '../app/config/routes.php';
-Flight::map('posts', function () {
-   $file = __DIR__ . '/../data/posts.json';
-   return json_decode(file_get_contents($file), true);
-});
-Flight::map('notFound', function () {
-    Flight::view()->render('404.latte', ['title' => 'Página No Encontrada']);
-});
-
 Flight::start();

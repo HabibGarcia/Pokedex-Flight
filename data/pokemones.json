@@ -1,0 +1,37 @@
+{
+    "fuego": {
+        "Kanto": [
+            "Charmander",
+            "Vulpix"
+        ],
+        "Johto": [
+            "Cyndaquil"
+        ],
+        "Hoenn": [
+            "Torchic"
+        ]
+    },
+    "agua": {
+        "Kanto": [
+            "Squirtle",
+            "Psyduck"
+        ],
+        "Johto": [
+            "Totodile"
+        ],
+        "Hoenn": [
+            "Mudkip"
+        ]
+    },
+    "planta": {
+        "Kanto": [
+            "Bulbasaur"
+        ],
+        "Johto": [
+            "Chikorita"
+        ],
+        "Hoenn": [
+            "Treecko"
+        ]
+    }
+}

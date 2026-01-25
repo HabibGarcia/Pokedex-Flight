@@ -1,16 +1,32 @@
 {extends 'layout.latte'}
 
 {block content}
-    <h2>{$title}</h2>
-    <form method="POST" action="/create">
-        <div class="form-group">
-            <label for="title">Título:</label>
-            <input type="text" name="title" id="title" required>
+    <h2>Panel de Control (Dashboard)</h2>
+    <p>Bienvenido, <strong>{$usuario}</strong>. Desde aquí puedes añadir nuevos datos al JSON.</p>
+
+    {if !empty($errores)}
+        <div class="error">
+            <p><strong>Por favor, corrige los siguientes errores:</strong></p>
+            <ul>
+                {foreach $errores as $error}<li>{$error}</li>{/foreach}
+            </ul>
         </div>
-        <div class="form-group">
-            <label for="content">Contenido:</label>
-            <textarea name="content" id="content" required></textarea>
+    {/if}
+
+    <form action="/insertar" method="POST">
+        <div>
+            <label>Tipo:</label><br>
+            <input type="text" name="tipo" required>
         </div>
-        <button type="submit">Guardar Publicación</button>
+        <div>
+            <label>Región:</label><br>
+            <input type="text" name="region" required>
+        </div>
+        <div>
+            <label>Nombre del Pokémon:</label><br>
+            <input type="text" name="nombre" required>
+        </div>
+        <br>
+        <button type="submit" style="padding: 10px 20px;">Insertar Pokémon</button>
     </form>
 {/block}

@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-<title>{$title}</title>
+    <meta charset="UTF-8">
+    <title>{$title ?? 'PokeApp'}</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; line-height: 1.6; }
+        nav { background: #eee; padding: 10px; margin-bottom: 20px; }
+        .error { color: red; background: #fee; padding: 10px; border: 1px solid red; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
 </head>
 <body>
-<header>
-    <h1>Pokedex</h1>
     <nav>
+        <strong>Usuario: {$usuario}</strong> | 
         <a href="/">Inicio</a> | 
-        <a href="/create">Crear una Publicación</a> |
-        <a href="/create">Dashboard</a>
+        <a href="/dashboard">Dashboard</a>
     </nav>
-</header>
-<main>
-    {block content}{/block}
-</main>
-<footer>
-    <p>&copy; {date('Y')} Blog Flight</p>
-</footer>
+
+    {include content} {* Aquí se inyectará el contenido de cada página *}
 </body>
 </html>
