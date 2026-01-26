@@ -1,19 +1,16 @@
 {extends 'layout.latte'}
 
 {block content}
-    <h2>Buscador Avanzado</h2>
-
+    <h2>Pokedex</h2>
     <form action="/" method="GET" style="background: #f9f9f9; padding: 15px; border-radius: 8px;">
         <div style="display: flex; gap: 10px;">
-            <input type="text" name="tipo" placeholder="Por Tipo (fuego...)" value="{$filtros->tipo ?? ''}">
-            <input type="text" name="region" placeholder="Por Región (Kanto...)" value="{$filtros->region ?? ''}">
-            <input type="text" name="nombre" placeholder="Por Nombre (Pikachu...)" value="{$filtros->nombre ?? ''}">
-            <button type="submit">🔍 Buscar</button>
-            <a href="/">Borrar filtros</a>
+            <input type="text" name="tipo" placeholder="Tipo" value="{$filtros->tipo ?? ''}">
+            <input type="text" name="region" placeholder="Región" value="{$filtros->region ?? ''}">
+            <input type="text" name="nombre" placeholder="Nombre" value="{$filtros->nombre ?? ''}">
+            <button type="submit">Buscar</button>
+            <button><a href="/">Limpiar</a></button>
         </div>
     </form>
-
-    <hr>
 
     {if empty($pokemones)}
         <p>No se han encontrado resultados para tu búsqueda.</p>

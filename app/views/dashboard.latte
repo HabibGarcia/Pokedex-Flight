@@ -1,8 +1,8 @@
 {extends 'layout.latte'}
 
 {block content}
-    <h2>Panel de Control (Dashboard)</h2>
-    <p>Bienvenido, <strong>{$usuario}</strong>. Desde aquí puedes añadir nuevos datos al JSON.</p>
+    <h2>Panel de Control</h2>
+    <p>Bienvenido, <strong>{$usuario}</strong>. Añade nuevos Pokemon.</p>
 
     {if !empty($errores)}
         <div class="error">
@@ -16,17 +16,17 @@
     <form action="/insertar" method="POST">
         <div>
             <label>Tipo:</label><br>
-            <input type="text" name="tipo" required>
+            <input type="text" name="tipo" value="{$form['tipo']}">
         </div>
         <div>
             <label>Región:</label><br>
-            <input type="text" name="region" required>
+            <input type="text" name="region" value="{$form['region']}">
         </div>
         <div>
             <label>Nombre del Pokémon:</label><br>
-            <input type="text" name="nombre" required>
+            <input type="text" name="nombre" value="{$form['nombre']}">
         </div>
         <br>
-        <button type="submit" style="padding: 10px 20px;">Insertar Pokémon</button>
+        <button type="submit">Insertar Pokémon</button>
     </form>
 {/block}
